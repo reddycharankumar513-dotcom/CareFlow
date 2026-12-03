@@ -58,3 +58,7 @@ Prepared locally, pending user confirmation of service names, public routing, bi
 Validation: 37 backend tests passed before the final hosted-lifespan test; final targeted Vercel suite passed 7 tests; proxy suite passed 9 tests; TypeScript, changed-file Ruff, git diff whitespace checks and isolated production build passed. Actual vercel dev --local started both services and verified OpenAPI, synthetic login, authenticated inventory and notifications through the runtime binding. Public /health returned 404. One upstream LangGraph pending-deprecation warning remains. Flutter changes have not been SDK-tested.
 
 See docs/VERCEL_SERVICES.md for environment setup and deployment constraints.
+
+## Cloud HTTP 500 diagnosis - 3 December 2026
+
+Production frontend returned 200, while API requests returned FUNCTION_INVOCATION_FAILED. Backend runtime logs confirmed ModuleNotFoundError: fastapi. Cloud build selected the tooling-only backend/pyproject.toml instead of root requirements.txt. Added explicit runtime dependencies and Python 3.12 metadata to the selected manifest. Eight Vercel tests and lint passed; uv resolved and installed the manifest in an isolated target; backend cold import with site packages disabled passed using only that target. Cloud project environment metadata contained no application variables; persistent PostgreSQL and private keys still require configuration by the user before runtime recovery can be verified.

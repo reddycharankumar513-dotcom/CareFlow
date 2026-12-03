@@ -73,3 +73,7 @@ The Flutter client remains outside the two Vercel services. It consumes the publ
 ## Local verification result
 
 `vercel dev --local --listen 127.0.0.1:3100` detected and started both configured services. The actual public frontend handler returned 200 for OpenAPI, synthetic login, authenticated inventory and notifications. Stock/notice responses had `Cache-Control: private, no-store`, and the service's FastAPI logs confirmed the calls arrived via its allocated internal port. Public `/health` returned 404, as proposed. No cloud project was linked and no deployment was created. Automated tests, TypeScript, lint and production-build results are recorded in the progress tracker after completion.
+
+## Deployed dependency packaging correction
+
+The initial cloud build selected backend/pyproject.toml, which previously contained only tooling configuration, and installed no FastAPI dependency. Runtime logs confirmed ModuleNotFoundError for fastapi. That manifest now explicitly declares the full runtime dependency set and Python 3.12 requirement, with a regression check against the root requirements manifest. Keep both manifests aligned. Local dev success alone did not validate the cloud dependency selection.

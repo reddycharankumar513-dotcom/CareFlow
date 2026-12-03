@@ -70,3 +70,18 @@ def test_hosted_lifespan_performs_no_schema_creation_or_demo_seeding(monkeypatch
             pass
 
     asyncio.run(start())
+
+
+def test_vercel_selected_pyproject_declares_all_runtime_dependencies():
+    import tomllib
+
+    root = Path(__file__).resolve().parents[2]
+    metadata = tomllib.loads((root / "backend/pyproject.toml").read_text())
+    requirements = {
+        line.strip()
+        for line in (root / "requirements.txt").read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    }
+    assert set(metadata["project"]["dependencies"]) == requirements
+    assert metadata["project"]["requires-python"] == ">=3.12,<3.13"
+    assert (root / "backend/.python-version").read_text().strip() == "3.12"
