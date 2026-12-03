@@ -1,0 +1,35 @@
+{
+  "name": "CareFlow Core Operational Workflows",
+  "workflows": [
+    {
+      "id": "wf-appointment-reminder",
+      "name": "Appointment Reminder Dispatch (WhatsApp/SMS/FCM)",
+      "trigger": "cron:every_15_minutes",
+      "idempotency_key_field": "appointment_id",
+      "steps": [
+        "GET /api/v1/erp/appointments?upcoming_hours=24",
+        "Verify patient_consents includes communications",
+        "POST /api/v1/automation/notifications (PHI-free preview)"
+      ]
+    },
+    {
+      "id": "wf-pharmacy-expiry-alert",
+      "name": "Daily FEFO Pharmacy Low-Stock & Expiry Alert",
+      "trigger": "cron:0_7_*_*_*",
+      "steps": [
+        "POST /api/v1/automation/jobs/inventory-expiry-scan",
+        "If alerts_count > 0 -> POST /api/v1/ai/chat (Procurement Agent draft PO)",
+        "Create ApprovalRequest for Pharmacist / Hospital Admin"
+      ]
+    },
+    {
+      "id": "wf-diagnostic-report-verified",
+      "name": "Verified Diagnostic Report Notification",
+      "trigger": "webhook:diagnostic_report_verified",
+      "steps": [
+        "Confirm report.status == 'verified'",
+        "POST /api/v1/automation/notifications with safe_preview='Your diagnostic report is verified and ready in CareFlow.'"
+      ]
+    }
+  ]
+}
