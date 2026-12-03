@@ -1,0 +1,28 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.db
+**/*.db-journal
+**/node_modules/
+**/.next/
+**/.next-verify/
+**/*.tsbuildinfo
+mobile/.dart_tool/
+mobile/build/
+
+**/.local/
+
+# Next.js regenerates this file for each build directory.
+frontend/next-env.d.ts
+
+**/.vercel/
+
+**/.next-services/
