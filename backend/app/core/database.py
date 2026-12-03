@@ -14,6 +14,11 @@ class Base(DeclarativeBase):
 
 
 def _build_engine(database_url: str):
+    # Many managed PostgreSQL providers issue the standard scheme; choose the installed psycopg 3 driver.
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
     connect_args = {}
     if database_url.startswith("sqlite"):
         connect_args = {"check_same_thread": False}
@@ -24,11 +29,13 @@ def _build_engine(database_url: str):
         future=True,
     )
     if database_url.startswith("sqlite"):
+
         @event.listens_for(engine, "connect")
         def _enable_sqlite_fk(dbapi_connection, _connection_record):
             cursor = dbapi_connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON")
             cursor.close()
+
     return engine
 
 

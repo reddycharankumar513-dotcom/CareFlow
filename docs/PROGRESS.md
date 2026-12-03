@@ -50,3 +50,11 @@ Current review:
 | **Phase 8** | Flutter Mobile Application (Patient, Doctor, Staff) | `DONE (STATIC)` | `careflow/mobile/` with `flutter_secure_storage`; Flutter SDK not installed locally |
 | **Phase 9** | Security Hardening, AI Safety Evals, Backend Test Suite & Ruff Lint | `DONE` | Executed `pytest -v` and `ruff check` |
 | **Phase 10** | Dockerfiles, Compose, Nginx, CI/CD, Backup Scripts, User Manuals & Checklist | `DONE` | `docker-compose.yml`, `nginx.conf`, `.github/workflows/ci.yml`, `docs/` |
+
+## Vercel Services proposal - 3 December 2026
+
+Prepared locally, pending user confirmation of service names, public routing, binding direction and persistent PostgreSQL provisioning. No push, cloud project linking or deployment was performed for this proposal.
+
+Validation: 37 backend tests passed before the final hosted-lifespan test; final targeted Vercel suite passed 7 tests; proxy suite passed 9 tests; TypeScript, changed-file Ruff, git diff whitespace checks and isolated production build passed. Actual vercel dev --local started both services and verified OpenAPI, synthetic login, authenticated inventory and notifications through the runtime binding. Public /health returned 404. One upstream LangGraph pending-deprecation warning remains. Flutter changes have not been SDK-tested.
+
+See docs/VERCEL_SERVICES.md for environment setup and deployment constraints.

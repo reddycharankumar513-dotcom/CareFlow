@@ -1,7 +1,8 @@
 import { useAuthStore } from "@/hooks/useAuthStore";
 import type { LoginResponse } from "@/types/careflow";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+// Browser requests stay on the current deployment; service discovery runs in the API Route Handler.
+const API_BASE = "/api/v1";
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const { token, activeOrganizationId } = useAuthStore.getState();

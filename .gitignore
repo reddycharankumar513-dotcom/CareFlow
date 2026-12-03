@@ -22,3 +22,7 @@ mobile/build/
 
 # Next.js regenerates this file for each build directory.
 frontend/next-env.d.ts
+
+**/.vercel/
+
+**/.next-services/

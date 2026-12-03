@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import List
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     APP_NAME: str = "CareFlow"
     APP_ENV: str = "development"
+    VERCEL: bool = False
+    VERCEL_ENV: str = ""
     API_V1_PREFIX: str = "/api/v1"
     SECRET_KEY: str = "careflow-dev-secret-change-in-production-64chars-minimum-entropy"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 120
@@ -45,6 +47,26 @@ class Settings(BaseSettings):
     ABDM_ENABLED: bool = False
     FHIR_ADAPTER_ENABLED: bool = False
     DICOM_PACS_ENABLED: bool = False
+
+    @property
+    def hosted_vercel(self) -> bool:
+        return self.VERCEL and self.VERCEL_ENV != "development"
+
+    @model_validator(mode="after")
+    def validate_hosted_services(self):
+        if not self.hosted_vercel:
+            return self
+        if self.APP_ENV != "production":
+            raise ValueError("Set APP_ENV=production for Vercel preview and production deployments")
+        if not self.DATABASE_URL.startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
+            raise ValueError(
+                "Vercel deployments require a persistent PostgreSQL DATABASE_URL; local SQLite is unsupported"
+            )
+        if len(self.SECRET_KEY) < 32 or self.SECRET_KEY.startswith(("careflow-dev-", "replace-")):
+            raise ValueError("Configure a private SECRET_KEY of at least 32 characters for Vercel")
+        if not self.ASSISTANT_TRANSCRIPT_KEY:
+            raise ValueError("Configure ASSISTANT_TRANSCRIPT_KEY for encrypted assistant records")
+        return self
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

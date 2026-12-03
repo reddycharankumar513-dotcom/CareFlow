@@ -1,0 +1,16 @@
+.git/
+**/.env
+**/.env.local
+**/.env.*.local
+**/.venv/**
+**/node_modules/**
+**/.next/**
+**/.next-verify/**
+**/.next-services/**
+**/.local/**
+**/__pycache__/**
+**/.pytest_cache/**
+**/.ruff_cache/**
+**/*.db
+**/*.db-*
+**/*.tsbuildinfo

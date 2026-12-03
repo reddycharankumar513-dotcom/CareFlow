@@ -4,7 +4,7 @@ import 'secure_session.dart';
 
 class CareFlowMobileApi {
   final String baseUrl;
-  CareFlowMobileApi({this.baseUrl = 'http://10.0.2.2:8000/api/v1'});
+  CareFlowMobileApi({this.baseUrl = const String.fromEnvironment('CAREFLOW_API_URL', defaultValue: 'http://10.0.2.2:8000/api/v1')});
 
   Future<Map<String, String>> _headers() async {
     final session = await SecureSessionStore.readSession();

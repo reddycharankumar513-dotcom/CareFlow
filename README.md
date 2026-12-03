@@ -55,3 +55,7 @@ docker compose up --build
 ## Unified workspace
 
 Open `http://localhost:3000/dashboard` after signing in. The sidebar combines original hospital ERP sections with appointments, pharmacy stock, linked notifications, operational agents and the multilingual assistant. The organization selector and session apply across every module. See `docs/CONNECTED_OPERATIONS.md` for the integration and reference-feature mapping.
+
+## Proposed Vercel Services deployment
+
+Root `vercel.json` configures Next.js plus an internal FastAPI service with a runtime binding. The browser API uses `/api/v1` on the same domain. See [Vercel Services setup and confirmation details](docs/VERCEL_SERVICES.md) for required persistent PostgreSQL/secrets, migration steps, local `vercel dev` verification and the proposed public/internal boundary. Names, ingress and binding direction are awaiting confirmation; no deployment is created by these files.

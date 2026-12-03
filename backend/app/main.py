@@ -17,10 +17,12 @@ settings = get_settings()
 async def lifespan(_app: FastAPI):
     import app.models  # noqa: F401
 
-    Base.metadata.create_all(bind=engine)
-    if settings.APP_ENV != "production":
-        with SessionLocal() as db:
-            ensure_seed_data(db)
+    # Vercel instances use an externally migrated persistent database. No DDL or demo seeding at cold start.
+    if not settings.hosted_vercel:
+        Base.metadata.create_all(bind=engine)
+        if settings.APP_ENV != "production":
+            with SessionLocal() as db:
+                ensure_seed_data(db)
     yield
 
 
